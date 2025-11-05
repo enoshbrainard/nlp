@@ -3,7 +3,7 @@ import tempfile
 from gtts import gTTS
 import numpy as np
 import soundfile as sf
-from typing import Optional, Dict, Tuple
+from typing import Optional, Dict, Tuple, Any
 import io
 
 
@@ -32,7 +32,7 @@ class EmotiVoiceTTS:
         emotion: str = 'calm',
         speed: float = 1.0,
         pitch_shift: float = 0.0
-    ) -> Dict[str, any]:
+    ) -> Dict[str, Any]:
         if not text or text.strip() == '':
             raise ValueError("Text cannot be empty")
         
@@ -65,10 +65,10 @@ class EmotiVoiceTTS:
         pitch_shift: float = 0.0,
         clarity: float = 1.0,
         warmth: float = 0.5
-    ) -> str:
-        audio_file = self.generate_speech(text, language, emotion, speed, pitch_shift)
+    ) -> Dict[str, Any]:
+        audio_result = self.generate_speech(text, language, emotion, speed, pitch_shift)
         
-        return audio_file
+        return audio_result
     
     def get_emotion_parameters(self, emotion: str) -> Dict[str, float]:
         return self.emotion_configs.get(emotion, self.emotion_configs['calm'])
